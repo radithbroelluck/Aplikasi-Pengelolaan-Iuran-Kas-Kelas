@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142d4e">
+  <title>Pembayaran Iuran KasKelas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="logo">KK</span>
+      <span><b>KasKelas</b><small>Class finance</small></span>
+    </a>
+    <p class="side-label">MENU UTAMA</p>
+    <nav class="navigation">
+      <a class="nav" href="dashboard.html">▦ <span>Dashboard</span></a>
+      <a class="nav" href="anggota.html">♙ <span>Anggota kelas</span></a>
+      <a class="nav" href="jenis-iuran.html">▤ <span>Jenis iuran</span></a>
+      <a class="nav active" href="pembayaran.html">＋ <span>Pembayaran iuran</span></a>
+      <a class="nav" href="pengeluaran.html">↗ <span>Pengeluaran kas</span></a>
+      <a class="nav" href="transaksi.html">⌕ <span>Semua transaksi</span></a>
+      <a class="nav" href="rekap.html">▧ <span>Rekap & buku kas</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="avatar">A</div>
+      <div><b>Admin Kelas</b><small>Pengurus kas</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div>
+        <p class="eyebrow">SISTEM PENGELOLAAN KAS KELAS</p>
+        <h1 id="pageTitle">Pembayaran iuran</h1>
+      </div>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="page active" id="payments">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Catat pembayaran iuran</h3>
+            <p>Catat uang masuk dari anggota kelas.</p>
+          </div>
+        </div>
+        <form id="paymentForm" class="form-grid">
+          <div>
+            <label for="paymentMember">Anggota *</label>
+            <select id="paymentMember" required><option value="">Pilih anggota...</option></select>
+          </div>
+          <div>
+            <label for="paymentDue">Jenis iuran *</label>
+            <select id="paymentDue" required><option value="">Pilih jenis iuran...</option></select>
+          </div>
+          <div>
+            <label for="paymentAmount">Jumlah dibayar (Rp) *</label>
+            <input id="paymentAmount" type="number" min="1" step="1" required placeholder="5000">
+          </div>
+          <div>
+            <label for="paymentDate">Tanggal pembayaran *</label>
+            <input id="paymentDate" type="date" required>
+          </div>
+          <div class="full">
+            <label for="paymentNote">Keterangan</label>
+            <input id="paymentNote" maxlength="250" placeholder="Contoh: Pembayaran kas minggu ke-3">
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Simpan pembayaran</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Riwayat pembayaran</h3>
+            <p>Transaksi pemasukan dari pembayaran anggota.</p>
+          </div>
+          <a class="btn secondary small" href="transaksi.html">Cari di semua transaksi</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL</th>
+                <th>ANGGOTA</th>
+                <th>JENIS IURAN</th>
+                <th>KETERANGAN</th>
+                <th class="right">JUMLAH</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="paymentRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">KasKelas <span>•</span> Pengelolaan keuangan kelas yang lebih mudah</footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142d4e">
+  <title>Semua Transaksi KasKelas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="logo">KK</span>
+      <span><b>KasKelas</b><small>Class finance</small></span>
+    </a>
+    <p class="side-label">MENU UTAMA</p>
+    <nav class="navigation">
+      <a class="nav" href="dashboard.html">▦ <span>Dashboard</span></a>
+      <a class="nav" href="anggota.html">♙ <span>Anggota kelas</span></a>
+      <a class="nav" href="jenis-iuran.html">▤ <span>Jenis iuran</span></a>
+      <a class="nav" href="pembayaran.html">＋ <span>Pembayaran iuran</span></a>
+      <a class="nav" href="pengeluaran.html">↗ <span>Pengeluaran kas</span></a>
+      <a class="nav active" href="transaksi.html">⌕ <span>Semua transaksi</span></a>
+      <a class="nav" href="rekap.html">▧ <span>Rekap & buku kas</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="avatar">A</div>
+      <div><b>Admin Kelas</b><small>Pengurus kas</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div>
+        <p class="eyebrow">SISTEM PENGELOLAAN KAS KELAS</p>
+        <h1 id="pageTitle">Semua transaksi</h1>
+      </div>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="page active" id="transactions">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Pencarian transaksi</h3>
+            <p>Filter berdasarkan anggota, jenis, keterangan, atau periode tanggal.</p>
+          </div>
+          <button class="btn secondary small" id="clearFilters" type="button">Reset filter</button>
+        </div>
+        <div class="filter-grid">
+          <div>
+            <label for="filterMember">Anggota</label>
+            <select id="filterMember"><option value="">Semua anggota</option></select>
+          </div>
+          <div>
+            <label for="filterType">Jenis transaksi / iuran</label>
+            <input id="filterType" placeholder="Cari jenis...">
+          </div>
+          <div>
+            <label for="filterNote">Keterangan</label>
+            <input id="filterNote" placeholder="Cari keterangan...">
+          </div>
+          <div>
+            <label for="filterFrom">Dari tanggal</label>
+            <input id="filterFrom" type="date">
+          </div>
+          <div>
+            <label for="filterTo">Sampai tanggal</label>
+            <input id="filterTo" type="date">
+          </div>
+          <div>
+            <label for="filterKind">Arus kas</label>
+            <select id="filterKind">
+              <option value="">Semua</option>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL</th>
+                <th>ARUS KAS</th>
+                <th>ANGGOTA</th>
+                <th>JENIS</th>
+                <th>KETERANGAN</th>
+                <th class="right">JUMLAH</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="transactionRows"></tbody>
+          </table>
+        </div>
+        <div class="table-foot" id="filterSummary"></div>
+      </div>
+    </section>
+
+    <footer class="footer">KasKelas <span>•</span> Pengelolaan keuangan kelas yang lebih mudah</footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

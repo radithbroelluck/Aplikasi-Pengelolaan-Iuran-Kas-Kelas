@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142d4e">
+  <title>Anggota Kelas KasKelas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="logo">KK</span>
+      <span><b>KasKelas</b><small>Class finance</small></span>
+    </a>
+    <p class="side-label">MENU UTAMA</p>
+    <nav class="navigation">
+      <a class="nav" href="dashboard.html">▦ <span>Dashboard</span></a>
+      <a class="nav active" href="anggota.html">♙ <span>Anggota kelas</span></a>
+      <a class="nav" href="jenis-iuran.html">▤ <span>Jenis iuran</span></a>
+      <a class="nav" href="pembayaran.html">＋ <span>Pembayaran iuran</span></a>
+      <a class="nav" href="pengeluaran.html">↗ <span>Pengeluaran kas</span></a>
+      <a class="nav" href="transaksi.html">⌕ <span>Semua transaksi</span></a>
+      <a class="nav" href="rekap.html">▧ <span>Rekap & buku kas</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="avatar">A</div>
+      <div><b>Admin Kelas</b><small>Pengurus kas</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div>
+        <p class="eyebrow">SISTEM PENGELOLAAN KAS KELAS</p>
+        <h1 id="pageTitle">Anggota kelas</h1>
+      </div>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="page active" id="members">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 id="memberFormTitle">Tambah anggota kelas</h3>
+            <p>Kelola nama dan nomor induk siswa.</p>
+          </div>
+        </div>
+        <form id="memberForm" class="form-grid">
+          <input type="hidden" id="memberId">
+          <div>
+            <label for="memberName">Nama lengkap *</label>
+            <input id="memberName" required maxlength="100" placeholder="Contoh: Andi Saputra">
+          </div>
+          <div>
+            <label for="memberNo">NIS / nomor anggota *</label>
+            <input id="memberNo" required maxlength="30" placeholder="Contoh: 001">
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="memberSubmit">＋ Tambah anggota</button>
+            <button class="btn secondary hidden" type="button" id="memberCancel">Batal edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Daftar anggota</h3>
+            <p id="memberCountLabel">0 anggota terdaftar</p>
+          </div>
+          <input class="search-input" id="memberSearch" type="search" placeholder="Cari nama atau NIS...">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NAMA ANGGOTA</th>
+                <th>NIS / NOMOR</th>
+                <th>TOTAL BAYAR</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="memberRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">KasKelas <span>•</span> Pengelolaan keuangan kelas yang lebih mudah</footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

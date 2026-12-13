@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142d4e">
+  <title>Rekap & Buku Kas KasKelas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="logo">KK</span>
+      <span><b>KasKelas</b><small>Class finance</small></span>
+    </a>
+    <p class="side-label">MENU UTAMA</p>
+    <nav class="navigation">
+      <a class="nav" href="dashboard.html">▦ <span>Dashboard</span></a>
+      <a class="nav" href="anggota.html">♙ <span>Anggota kelas</span></a>
+      <a class="nav" href="jenis-iuran.html">▤ <span>Jenis iuran</span></a>
+      <a class="nav" href="pembayaran.html">＋ <span>Pembayaran iuran</span></a>
+      <a class="nav" href="pengeluaran.html">↗ <span>Pengeluaran kas</span></a>
+      <a class="nav" href="transaksi.html">⌕ <span>Semua transaksi</span></a>
+      <a class="nav active" href="rekap.html">▧ <span>Rekap & buku kas</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="avatar">A</div>
+      <div><b>Admin Kelas</b><small>Pengurus kas</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div>
+        <p class="eyebrow">SISTEM PENGELOLAAN KAS KELAS</p>
+        <h1 id="pageTitle">Rekap & buku kas</h1>
+      </div>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="page active" id="reports">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Rekap & buku kas</h3>
+            <p>Pilih periode untuk melihat rekap pembayaran anggota dan pergerakan kas.</p>
+          </div>
+          <button class="btn secondary" id="printReport" type="button">⎙ Cetak laporan</button>
+        </div>
+        <div class="filter-grid report-filters">
+          <div>
+            <label for="reportFrom">Dari tanggal</label>
+            <input id="reportFrom" type="date">
+          </div>
+          <div>
+            <label for="reportTo">Sampai tanggal</label>
+            <input id="reportTo" type="date">
+          </div>
+          <div class="filter-action">
+            <button class="btn primary" id="applyReport" type="button">Terapkan periode</button>
+          </div>
+        </div>
+        <div class="stats compact-stats">
+          <article class="stat-card"><p>Pemasukan periode</p><strong id="reportIncome">Rp0</strong></article>
+          <article class="stat-card"><p>Pengeluaran periode</p><strong id="reportExpense">Rp0</strong></article>
+          <article class="stat-card"><p>Selisih periode</p><strong id="reportNet">Rp0</strong></article>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Rekap pembayaran anggota</h3>
+            <p>Total pembayaran tiap anggota pada periode yang dipilih.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ANGGOTA</th>
+                <th>NIS / NOMOR</th>
+                <th>JUMLAH TRANSAKSI</th>
+                <th class="right">TOTAL PEMBAYARAN</th>
+              </tr>
+            </thead>
+            <tbody id="memberReportRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Buku kas</h3>
+            <p>Daftar uang masuk dan keluar pada periode yang dipilih.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL</th>
+                <th>KETERANGAN</th>
+                <th>PEMASUKAN</th>
+                <th>PENGELUARAN</th>
+                <th>SALDO BERJALAN</th>
+              </tr>
+            </thead>
+            <tbody id="cashbookRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">KasKelas <span>•</span> Pengelolaan keuangan kelas yang lebih mudah</footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
